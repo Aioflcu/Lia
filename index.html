@@ -154,6 +154,8 @@
       }
 
       .no {
+        position: relative;
+        z-index: 1;
         color: #66565e;
         border-color: #ecdee2;
         background: #fff;
@@ -370,8 +372,11 @@
 
     <script>
       const response = document.querySelector("#response");
+      const yesButton = document.querySelector("#yes-button");
+      const noButton = document.querySelector("#no-button");
+      let noPresses = 0;
 
-      document.querySelector("#yes-button").addEventListener("click", () => {
+      yesButton.addEventListener("click", () => {
         response.textContent = "That makes me so happy! Let's pick a day together 💐";
 
         for (let i = 0; i < 14; i += 1) {
@@ -386,7 +391,10 @@
         }
       });
 
-      document.querySelector("#no-button").addEventListener("click", () => {
+      noButton.addEventListener("click", () => {
+        noPresses += 1;
+        const scale = Math.min(1 + noPresses * 0.22, 2.5);
+        yesButton.style.transform = `scale(${scale})`;
         response.textContent = "Thanks for being honest. No worries at all — wishing you a lovely day ♡";
       });
     </script>
