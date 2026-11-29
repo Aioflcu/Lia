@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fff8f4">
+    <title>A little question for Lia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #382932;
+        --muted: #82727b;
+        --rose: #ce7187;
+        --rose-dark: #ae526d;
+        --paper: #fffdfb;
+        --line: #f0e5e5;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        overflow-x: hidden;
+        padding: 32px 18px;
+        color: var(--ink);
+        background:
+          radial-gradient(ellipse at 12% 15%, #f9e5e5 0, transparent 34%),
+          radial-gradient(ellipse at 91% 87%, #f5e8dc 0, transparent 33%),
+          #fff8f4;
+        font-family: "DM Sans", sans-serif;
+      }
+
+      .petal {
+        position: fixed;
+        z-index: -1;
+        color: #d98b98;
+        opacity: .45;
+        pointer-events: none;
+        user-select: none;
+      }
+      .petal-one { top: 9%; left: 10%; font-size: 30px; transform: rotate(-22deg); }
+      .petal-two { top: 17%; right: 12%; font-size: 22px; transform: rotate(20deg); }
+      .petal-three { bottom: 11%; left: 15%; font-size: 24px; transform: rotate(16deg); }
+      .petal-four { right: 9%; bottom: 16%; font-size: 32px; transform: rotate(-18deg); }
+
+      .card {
+        width: min(100%, 520px);
+        padding: clamp(32px, 8vw, 58px) clamp(24px, 8vw, 64px) 38px;
+        border: 1px solid rgb(255 255 255 / 85%);
+        border-radius: 30px;
+        background: rgb(255 253 251 / 88%);
+        box-shadow: 0 24px 80px rgb(102 63 75 / 12%), 0 3px 12px rgb(102 63 75 / 5%);
+        text-align: center;
+        animation: arrive 700ms ease-out both;
+      }
+
+      .eyebrow {
+        margin: 0 0 17px;
+        color: var(--rose-dark);
+        font-size: .73rem;
+        font-weight: 700;
+        letter-spacing: .19em;
+        text-transform: uppercase;
+      }
+
+      .flower {
+        display: grid;
+        width: 76px;
+        height: 76px;
+        margin: 0 auto 24px;
+        place-items: center;
+        border: 1px solid #f4e3e3;
+        border-radius: 50%;
+        background: #fff7f5;
+        font-size: 34px;
+      }
+
+      h1 {
+        margin: 0;
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: clamp(2.6rem, 11vw, 4rem);
+        font-weight: 600;
+        letter-spacing: -.045em;
+        line-height: 1.08;
+      }
+
+      .question {
+        margin: 19px auto 10px;
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: clamp(1.35rem, 5vw, 1.7rem);
+        line-height: 1.4;
+      }
+
+      .details {
+        max-width: 330px;
+        margin: 0 auto;
+        color: var(--muted);
+        font-size: .98rem;
+        line-height: 1.75;
+      }
+
+      .choices {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 30px;
+      }
+
+      button {
+        min-width: 142px;
+        min-height: 48px;
+        padding: 12px 21px;
+        border: 1px solid transparent;
+        border-radius: 999px;
+        font: inherit;
+        font-size: .94rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+      }
+
+      button:hover { transform: translateY(-2px); }
+      button:focus-visible { outline: 3px solid #d994a4; outline-offset: 4px; }
+
+      .yes {
+        color: white;
+        background: var(--rose);
+        box-shadow: 0 7px 18px rgb(206 113 135 / 23%);
+      }
+      .yes:hover { background: var(--rose-dark); }
+      .no {
+        color: #61535a;
+        border-color: var(--line);
+        background: white;
+      }
+      .no:hover { border-color: #dbb8be; background: #fff9f8; }
+
+      .response {
+        min-height: 52px;
+        margin: 23px 0 0;
+        color: var(--rose-dark);
+        font-size: .96rem;
+        font-weight: 600;
+        line-height: 1.6;
+      }
+
+      .signature {
+        margin: 18px 0 0;
+        color: #a28f96;
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: .98rem;
+        font-style: italic;
+      }
+
+      .hearts {
+        position: fixed;
+        z-index: 2;
+        top: 50%;
+        left: 50%;
+        pointer-events: none;
+        animation: float-away 1.8s ease-out forwards;
+        font-size: 24px;
+      }
+
+      @keyframes arrive {
+        from { opacity: 0; transform: translateY(12px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes float-away {
+        from { opacity: 1; transform: translate(-50%, 0) scale(.7) rotate(-8deg); }
+        to { opacity: 0; transform: translate(calc(-50% + var(--drift)), -180px) scale(1.3) rotate(12deg); }
+      }
+
+      @media (max-width: 420px) {
+        .choices { flex-direction: column; align-items: stretch; }
+        button { width: 100%; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          scroll-behavior: auto !important;
+          animation-duration: .01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: .01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <span class="petal petal-one" aria-hidden="true">✿</span>
+    <span class="petal petal-two" aria-hidden="true">✿</span>
+    <span class="petal petal-three" aria-hidden="true">✿</span>
+    <span class="petal petal-four" aria-hidden="true">✿</span>
+
+    <main class="card">
+      <p class="eyebrow">A little note, just for you</p>
+      <div class="flower" aria-hidden="true">🌷</div>
+      <h1>Hi, Lia</h1>
+      <p class="question">Would you like to go out with me?</p>
+      <p class="details">Maybe coffee, a lovely walk, or whatever sounds fun to you. No pressure either way — I just wanted to ask.</p>
+
+      <div class="choices" aria-label="Choose your answer">
+        <button class="yes" id="yes-button" type="button">Yes, I'd love to</button>
+        <button class="no" id="no-button" type="button">No, thank you</button>
+      </div>
+      <p class="response" id="response" role="status" aria-live="polite"></p>
+      <p class="signature">Made with a little courage ♡</p>
+    </main>
+
+    <script>
+      const response = document.querySelector("#response");
+
+      document.querySelector("#yes-button").addEventListener("click", () => {
+        response.textContent = "That makes me so happy! Let's pick a day together 💐";
+
+        for (let i = 0; i < 12; i += 1) {
+          const heart = document.createElement("span");
+          heart.className = "hearts";
+          heart.setAttribute("aria-hidden", "true");
+          heart.textContent = ["♥", "♡", "✿"][i % 3];
+          heart.style.setProperty("--drift", `${(i - 5.5) * 32}px`);
+          heart.style.animationDelay = `${i * 45}ms`;
+          document.body.append(heart);
+          heart.addEventListener("animationend", () => heart.remove(), { once: true });
+        }
+      });
+
+      document.querySelector("#no-button").addEventListener("click", () => {
+        response.textContent = "Thanks for being honest. No worries at all — wishing you a lovely day ♡";
+      });
+    </script>
+  </body>
+</html>
