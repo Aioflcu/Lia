@@ -3,20 +3,21 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#fff8f4">
+    <meta name="theme-color" content="#f9edf0">
+    <meta name="description" content="A little invitation made just for Lia.">
     <title>A little question for Lia</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
       :root {
         color-scheme: light;
-        --ink: #382932;
-        --muted: #82727b;
-        --rose: #ce7187;
-        --rose-dark: #ae526d;
-        --paper: #fffdfb;
-        --line: #f0e5e5;
+        --ink: #36232f;
+        --muted: #86747e;
+        --berry: #bd416c;
+        --berry-dark: #9c3156;
+        --blush: #f9edf0;
+        --line: #f1e4e6;
       }
 
       * { box-sizing: border-box; }
@@ -27,160 +28,259 @@
         display: grid;
         place-items: center;
         overflow-x: hidden;
-        padding: 32px 18px;
+        padding: 48px 24px;
         color: var(--ink);
         background:
-          radial-gradient(ellipse at 12% 15%, #f9e5e5 0, transparent 34%),
-          radial-gradient(ellipse at 91% 87%, #f5e8dc 0, transparent 33%),
-          #fff8f4;
-        font-family: "DM Sans", sans-serif;
+          radial-gradient(ellipse at 9% 8%, rgb(255 255 255 / 90%) 0, transparent 30%),
+          radial-gradient(ellipse at 94% 89%, rgb(247 202 211 / 66%) 0, transparent 29%),
+          linear-gradient(135deg, #f8edf0 0%, #fff8f1 51%, #f5e6eb 100%);
+        font-family: "Manrope", sans-serif;
       }
 
-      .petal {
+      body::before,
+      body::after {
         position: fixed;
         z-index: -1;
-        color: #d98b98;
-        opacity: .45;
+        width: 260px;
+        height: 260px;
+        border: 1px solid rgb(187 95 120 / 12%);
+        border-radius: 50%;
+        content: "";
         pointer-events: none;
-        user-select: none;
       }
-      .petal-one { top: 9%; left: 10%; font-size: 30px; transform: rotate(-22deg); }
-      .petal-two { top: 17%; right: 12%; font-size: 22px; transform: rotate(20deg); }
-      .petal-three { bottom: 11%; left: 15%; font-size: 24px; transform: rotate(16deg); }
-      .petal-four { right: 9%; bottom: 16%; font-size: 32px; transform: rotate(-18deg); }
+      body::before { top: -155px; right: 12%; box-shadow: 0 0 0 24px rgb(187 95 120 / 3%), 0 0 0 48px rgb(187 95 120 / 3%); }
+      body::after { bottom: -180px; left: 8%; width: 330px; height: 330px; }
 
-      .card {
-        width: min(100%, 520px);
-        padding: clamp(32px, 8vw, 58px) clamp(24px, 8vw, 64px) 38px;
-        border: 1px solid rgb(255 255 255 / 85%);
-        border-radius: 30px;
-        background: rgb(255 253 251 / 88%);
-        box-shadow: 0 24px 80px rgb(102 63 75 / 12%), 0 3px 12px rgb(102 63 75 / 5%);
-        text-align: center;
-        animation: arrive 700ms ease-out both;
+      .invitation {
+        display: grid;
+        width: min(100%, 1000px);
+        min-height: 570px;
+        grid-template-columns: 1.08fr .92fr;
+        overflow: hidden;
+        border: 1px solid rgb(255 255 255 / 90%);
+        border-radius: 32px;
+        background: #fffdfb;
+        box-shadow: 0 36px 100px rgb(91 46 64 / 14%), 0 5px 20px rgb(91 46 64 / 5%);
+        animation: enter 850ms cubic-bezier(.2, .8, .2, 1) both;
       }
 
-      .eyebrow {
-        margin: 0 0 17px;
-        color: var(--rose-dark);
+      .copy {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        padding: clamp(38px, 7vw, 78px);
+      }
+
+      .note-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin: 0 0 32px;
+        color: var(--berry-dark);
+        font-family: "DM Sans", sans-serif;
         font-size: .73rem;
         font-weight: 700;
-        letter-spacing: .19em;
+        letter-spacing: .15em;
         text-transform: uppercase;
       }
 
-      .flower {
-        display: grid;
-        width: 76px;
-        height: 76px;
-        margin: 0 auto 24px;
-        place-items: center;
-        border: 1px solid #f4e3e3;
-        border-radius: 50%;
-        background: #fff7f5;
-        font-size: 34px;
+      .note-label::before {
+        width: 25px;
+        height: 1px;
+        background: #d78a9e;
+        content: "";
       }
 
       h1 {
+        max-width: 470px;
         margin: 0;
-        font-family: "Playfair Display", Georgia, serif;
-        font-size: clamp(2.6rem, 11vw, 4rem);
-        font-weight: 600;
-        letter-spacing: -.045em;
-        line-height: 1.08;
+        font-family: "DM Serif Display", Georgia, serif;
+        font-size: clamp(3.5rem, 8vw, 6.7rem);
+        font-weight: 400;
+        letter-spacing: -.055em;
+        line-height: .96;
       }
 
+      h1 .name { color: var(--berry); font-style: italic; }
+
       .question {
-        margin: 19px auto 10px;
-        font-family: "Playfair Display", Georgia, serif;
-        font-size: clamp(1.35rem, 5vw, 1.7rem);
-        line-height: 1.4;
+        max-width: 410px;
+        margin: 27px 0 12px;
+        font-family: "DM Serif Display", Georgia, serif;
+        font-size: clamp(1.5rem, 3vw, 2rem);
+        line-height: 1.25;
       }
 
       .details {
-        max-width: 330px;
-        margin: 0 auto;
+        max-width: 370px;
+        margin: 0;
         color: var(--muted);
-        font-size: .98rem;
-        line-height: 1.75;
+        font-family: "DM Sans", sans-serif;
+        font-size: .96rem;
+        line-height: 1.8;
       }
 
       .choices {
         display: flex;
-        justify-content: center;
         flex-wrap: wrap;
         gap: 12px;
         margin-top: 30px;
       }
 
       button {
-        min-width: 142px;
-        min-height: 48px;
-        padding: 12px 21px;
+        min-height: 50px;
+        padding: 13px 22px;
         border: 1px solid transparent;
         border-radius: 999px;
-        font: inherit;
-        font-size: .94rem;
+        font-family: "DM Sans", sans-serif;
+        font-size: .91rem;
         font-weight: 700;
         cursor: pointer;
-        transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+        transition: transform 200ms ease, box-shadow 200ms ease, background 200ms ease, border-color 200ms ease;
       }
-
-      button:hover { transform: translateY(-2px); }
-      button:focus-visible { outline: 3px solid #d994a4; outline-offset: 4px; }
+      button:hover { transform: translateY(-3px); }
+      button:active { transform: translateY(0) scale(.98); }
+      button:focus-visible { outline: 3px solid #d88ba0; outline-offset: 4px; }
 
       .yes {
-        color: white;
-        background: var(--rose);
-        box-shadow: 0 7px 18px rgb(206 113 135 / 23%);
+        color: #fff;
+        background: linear-gradient(125deg, #cf6280, #b83c68);
+        box-shadow: 0 9px 22px rgb(184 60 104 / 23%);
       }
-      .yes:hover { background: var(--rose-dark); }
+      .yes:hover {
+        background: linear-gradient(125deg, #c95375, #a92f5a);
+        box-shadow: 0 13px 27px rgb(184 60 104 / 30%);
+      }
+
       .no {
-        color: #61535a;
-        border-color: var(--line);
-        background: white;
+        color: #66565e;
+        border-color: #ecdee2;
+        background: #fff;
       }
-      .no:hover { border-color: #dbb8be; background: #fff9f8; }
+      .no:hover { border-color: #d9aab7; background: #fff8f8; }
 
       .response {
-        min-height: 52px;
-        margin: 23px 0 0;
-        color: var(--rose-dark);
-        font-size: .96rem;
+        min-height: 46px;
+        max-width: 380px;
+        margin: 19px 0 0;
+        color: var(--berry-dark);
+        font-family: "DM Sans", sans-serif;
+        font-size: .9rem;
         font-weight: 600;
         line-height: 1.6;
       }
 
       .signature {
-        margin: 18px 0 0;
-        color: #a28f96;
-        font-family: "Playfair Display", Georgia, serif;
-        font-size: .98rem;
+        margin: 15px 0 0;
+        color: #a59098;
+        font-family: "DM Serif Display", Georgia, serif;
+        font-size: 1.05rem;
         font-style: italic;
       }
 
-      .hearts {
+      .art-panel {
+        position: relative;
+        display: grid;
+        min-height: 570px;
+        overflow: hidden;
+        place-items: center;
+        background:
+          radial-gradient(ellipse at 48% 45%, rgb(255 255 255 / 72%) 0 18%, transparent 58%),
+          linear-gradient(145deg, #f8d8dc 0%, #f4c9d1 42%, #efb8c5 100%);
+        isolation: isolate;
+      }
+
+      .art-panel::before,
+      .art-panel::after {
+        position: absolute;
+        z-index: -1;
+        border: 1px solid rgb(255 255 255 / 44%);
+        border-radius: 50%;
+        content: "";
+      }
+      .art-panel::before { width: 420px; height: 420px; }
+      .art-panel::after { width: 480px; height: 480px; }
+
+      .art-caption {
+        position: absolute;
+        right: 28px;
+        bottom: 25px;
+        left: 28px;
+        color: rgb(97 49 66 / 71%);
+        font-family: "DM Sans", sans-serif;
+        font-size: .68rem;
+        font-weight: 700;
+        letter-spacing: .2em;
+        text-align: center;
+        text-transform: uppercase;
+      }
+
+      .sparkle {
+        position: absolute;
+        color: #fffaf4;
+        animation: shimmer 3.2s ease-in-out infinite;
+        filter: drop-shadow(0 2px 6px rgb(169 83 105 / 20%));
+      }
+      .sparkle-one { top: 17%; left: 17%; font-size: 29px; }
+      .sparkle-two { top: 28%; right: 14%; font-size: 21px; animation-delay: -1.3s; }
+      .sparkle-three { right: 20%; bottom: 24%; font-size: 25px; animation-delay: -.6s; }
+      .sparkle-four { bottom: 30%; left: 15%; font-size: 16px; animation-delay: -2s; }
+
+      .bouquet {
+        width: min(88%, 390px);
+        overflow: visible;
+        filter: drop-shadow(0 22px 24px rgb(125 55 77 / 15%));
+        transition: transform 550ms cubic-bezier(.2, .8, .2, 1);
+        transform: translateY(4px);
+      }
+      .art-panel:hover .bouquet { transform: translateY(-7px) rotate(-2deg) scale(1.035); }
+
+      .heart {
         position: fixed;
-        z-index: 2;
-        top: 50%;
-        left: 50%;
+        z-index: 3;
+        top: 55%;
+        left: 52%;
+        color: #c3456d;
         pointer-events: none;
         animation: float-away 1.8s ease-out forwards;
-        font-size: 24px;
+        font-size: 23px;
       }
 
-      @keyframes arrive {
-        from { opacity: 0; transform: translateY(12px); }
-        to { opacity: 1; transform: translateY(0); }
+      @keyframes enter {
+        from { opacity: 0; transform: translateY(20px) scale(.985); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+      @keyframes shimmer {
+        0%, 100% { opacity: .58; transform: scale(.86) rotate(-10deg); }
+        50% { opacity: 1; transform: scale(1.12) rotate(12deg); }
       }
       @keyframes float-away {
-        from { opacity: 1; transform: translate(-50%, 0) scale(.7) rotate(-8deg); }
-        to { opacity: 0; transform: translate(calc(-50% + var(--drift)), -180px) scale(1.3) rotate(12deg); }
+        from { opacity: 1; transform: translate(-50%, 0) scale(.65) rotate(-12deg); }
+        to { opacity: 0; transform: translate(calc(-50% + var(--drift)), -180px) scale(1.35) rotate(15deg); }
       }
 
-      @media (max-width: 420px) {
+      @media (max-width: 700px) {
+        body { padding: 22px 14px; }
+        .invitation { max-width: 510px; grid-template-columns: 1fr; border-radius: 26px; }
+        .copy { padding: 42px clamp(27px, 8vw, 48px) 25px; }
+        .note-label { margin-bottom: 25px; }
+        h1 { font-size: clamp(4rem, 15vw, 5.4rem); }
+        .question { margin-top: 22px; }
+        .art-panel { min-height: 310px; grid-row: 1; }
+        .bouquet { width: min(63%, 245px); }
+        .art-panel::before { width: 250px; height: 250px; }
+        .art-panel::after { width: 300px; height: 300px; }
+        .art-caption { right: 14px; bottom: 15px; left: 14px; font-size: .58rem; }
+        .sparkle-one { top: 14%; left: 16%; }
+        .sparkle-two { top: 22%; right: 15%; }
+        .sparkle-three { right: 18%; bottom: 21%; }
+        .sparkle-four { bottom: 24%; left: 17%; }
+      }
+
+      @media (max-width: 390px) {
         .choices { flex-direction: column; align-items: stretch; }
-        button { width: 100%; }
+        .choices button { width: 100%; }
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -194,24 +294,78 @@
     </style>
   </head>
   <body>
-    <span class="petal petal-one" aria-hidden="true">✿</span>
-    <span class="petal petal-two" aria-hidden="true">✿</span>
-    <span class="petal petal-three" aria-hidden="true">✿</span>
-    <span class="petal petal-four" aria-hidden="true">✿</span>
+    <main class="invitation">
+      <section class="copy" aria-labelledby="title">
+        <p class="note-label">A little note, just for you</p>
+        <h1 id="title">Hi,<br><span class="name">Lia.</span></h1>
+        <p class="question">Would you like to go out with me?</p>
+        <p class="details">Maybe coffee, a lovely walk, or whatever sounds fun to you. No pressure either way — I just wanted to ask.</p>
 
-    <main class="card">
-      <p class="eyebrow">A little note, just for you</p>
-      <div class="flower" aria-hidden="true">🌷</div>
-      <h1>Hi, Lia</h1>
-      <p class="question">Would you like to go out with me?</p>
-      <p class="details">Maybe coffee, a lovely walk, or whatever sounds fun to you. No pressure either way — I just wanted to ask.</p>
+        <div class="choices" aria-label="Choose your answer">
+          <button class="yes" id="yes-button" type="button">Yes, I'd love to <span aria-hidden="true">♡</span></button>
+          <button class="no" id="no-button" type="button">No, thank you</button>
+        </div>
+        <p class="response" id="response" role="status" aria-live="polite"></p>
+        <p class="signature">Made with a little courage ♡</p>
+      </section>
 
-      <div class="choices" aria-label="Choose your answer">
-        <button class="yes" id="yes-button" type="button">Yes, I'd love to</button>
-        <button class="no" id="no-button" type="button">No, thank you</button>
-      </div>
-      <p class="response" id="response" role="status" aria-live="polite"></p>
-      <p class="signature">Made with a little courage ♡</p>
+      <aside class="art-panel" aria-label="A bouquet of pink flowers">
+        <span class="sparkle sparkle-one" aria-hidden="true">✦</span>
+        <span class="sparkle sparkle-two" aria-hidden="true">✧</span>
+        <span class="sparkle sparkle-three" aria-hidden="true">✦</span>
+        <span class="sparkle sparkle-four" aria-hidden="true">✧</span>
+        <svg class="bouquet" viewBox="0 0 380 420" role="img" aria-labelledby="flower-title">
+          <title id="flower-title">A hand-tied bouquet of pink tulips</title>
+          <defs>
+            <linearGradient id="tulip" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#f29aa9"/>
+              <stop offset="1" stop-color="#c94d71"/>
+            </linearGradient>
+            <linearGradient id="paper" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#fff5ed"/>
+              <stop offset="1" stop-color="#eed5d0"/>
+            </linearGradient>
+            <linearGradient id="leaf" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#8da17c"/>
+              <stop offset="1" stop-color="#526d5b"/>
+            </linearGradient>
+          </defs>
+          <g fill="none" stroke="#69816b" stroke-linecap="round" stroke-width="5">
+            <path d="M190 238C186 175 116 135 107 69"/>
+            <path d="M189 236C203 166 248 132 259 57"/>
+            <path d="M191 237C170 161 173 119 188 42"/>
+            <path d="M188 241C147 194 83 186 54 130"/>
+            <path d="M193 240C236 194 300 181 326 117"/>
+          </g>
+          <g fill="url(#leaf)">
+            <path d="M149 188c-48-4-75-28-82-61 40 4 70 23 82 61Z"/>
+            <path d="M217 184c9-43 34-72 70-79-7 39-30 66-70 79Z"/>
+            <path d="M173 164c-32-37-38-71-21-99 24 31 32 63 21 99Z"/>
+            <path d="M163 220c-38-27-73-27-98-7 38 22 70 23 98 7Z"/>
+            <path d="M220 218c34-32 68-39 97-23-32 27-63 35-97 23Z"/>
+          </g>
+          <g stroke="#fff1ed" stroke-linecap="round" stroke-opacity=".48" stroke-width="2">
+            <path d="M76 132c25 15 43 31 66 49"/>
+            <path d="M269 112c-16 21-33 42-49 61"/>
+            <path d="M157 79c11 29 17 51 18 73"/>
+          </g>
+          <g fill="url(#tulip)" stroke="#b84266" stroke-linejoin="round" stroke-width="2">
+            <path d="M88 85c-1-18 7-34 20-45 3 12 9 18 17 24 6-16 16-25 31-31 0 16 7 28 20 39-5 25-22 39-45 39-24 0-40-9-43-26Z"/>
+            <path d="M221 75c0-18 8-33 22-45 2 12 8 19 16 24 7-15 17-24 32-29-1 16 6 28 19 40-6 24-23 38-47 37-23-1-39-10-42-27Z"/>
+            <path d="M153 57c-2-19 6-36 19-48 4 13 10 20 19 26 6-16 17-26 32-31-1 17 6 30 20 42-6 25-23 39-47 38-24-1-40-10-43-27Z"/>
+            <path d="M34 143c0-15 7-28 18-38 3 10 8 16 15 20 6-13 14-20 27-24-1 14 5 24 16 34-5 21-19 33-40 33-20 0-34-9-36-25Z"/>
+            <path d="M283 132c0-15 7-28 18-38 3 10 8 16 15 20 6-13 14-20 27-24-1 14 5 24 16 34-5 21-19 33-40 33-20 0-34-9-36-25Z"/>
+          </g>
+          <path d="m105 241 74-11 71 13-27 145h-89l-29-147Z" fill="url(#paper)" stroke="#e6c6c2" stroke-width="2"/>
+          <path d="m105 241 54 48 20-59-74 11Z" fill="#fffaf4" opacity=".8"/>
+          <path d="m250 243-71 46-20-59 91 13Z" fill="#e9cbc7" opacity=".72"/>
+          <path d="M178 235c3 15 11 22 21 21 11-2 15-11 13-25" fill="none" stroke="#c94d71" stroke-linecap="round" stroke-width="8"/>
+          <path d="M190 243c-19-19-38-12-34 3 3 11 20 14 34 8 16 4 31-4 32-15 1-15-17-19-32 4Z" fill="#d8798e" stroke="#b84266" stroke-width="2"/>
+          <path d="m190 253-17 42 21-4 13 4-10-42" fill="#cf6880" stroke="#b84266" stroke-linejoin="round" stroke-width="2"/>
+          <path d="M137 385h107" stroke="#fffaf4" stroke-linecap="round" stroke-opacity=".72" stroke-width="3"/>
+        </svg>
+        <p class="art-caption">For someone lovely</p>
+      </aside>
     </main>
 
     <script>
@@ -220,12 +374,12 @@
       document.querySelector("#yes-button").addEventListener("click", () => {
         response.textContent = "That makes me so happy! Let's pick a day together 💐";
 
-        for (let i = 0; i < 12; i += 1) {
+        for (let i = 0; i < 14; i += 1) {
           const heart = document.createElement("span");
-          heart.className = "hearts";
+          heart.className = "heart";
           heart.setAttribute("aria-hidden", "true");
-          heart.textContent = ["♥", "♡", "✿"][i % 3];
-          heart.style.setProperty("--drift", `${(i - 5.5) * 32}px`);
+          heart.textContent = ["♥", "♡", "✦"][i % 3];
+          heart.style.setProperty("--drift", `${(i - 6.5) * 28}px`);
           heart.style.animationDelay = `${i * 45}ms`;
           document.body.append(heart);
           heart.addEventListener("animationend", () => heart.remove(), { once: true });
