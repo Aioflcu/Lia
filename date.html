@@ -3,62 +3,53 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#faedf1">
-    <meta name="description" content="Plan a lovely first date with Lia.">
-    <title>Our first date?</title>
+    <meta name="theme-color" content="#f6edf0">
+    <meta name="description" content="Choose a lovely first-date idea with Ai.">
+    <title>Our first date? — Ai &amp; Lia</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-      :root { color-scheme: light; --ink: #36232f; --muted: #86747e; --berry: #bd416c; --berry-dark: #9c3156; }
-      * { box-sizing: border-box; }
-      body { min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 24px 16px; color: var(--ink); background: radial-gradient(ellipse at 10% 12%, #fff 0, transparent 30%), radial-gradient(ellipse at 90% 90%, #f7cbd5 0, transparent 32%), linear-gradient(135deg, #faedf1, #fff8f1 52%, #f5e6eb); font-family: "Manrope", sans-serif; }
-      main { width: min(100%, 760px); padding: clamp(30px, 7vw, 68px); border: 1px solid #fff; border-radius: 30px; background: #fffdfb; box-shadow: 0 30px 90px #5b2e4020; text-align: center; animation: arrive .8s cubic-bezier(.2,.8,.2,1) both; }
-      .flower { margin: 0 0 14px; font-size: 3rem; animation: float 3s ease-in-out infinite; }
-      .eyebrow { margin: 0 0 16px; color: var(--berry-dark); font-size: .72rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
-      h1 { margin: 0; font: 400 clamp(2.6rem, 7vw, 4.7rem)/1.05 "DM Serif Display", Georgia, serif; }
-      h1 span { color: var(--berry); font-style: italic; }
-      .intro { margin: 16px auto 28px; color: var(--muted); font: 1rem/1.7 "DM Sans", sans-serif; }
-      .ideas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 580px; margin: 0 auto; }
-      .idea { min-height: 88px; padding: 18px; border: 1px solid #f1e4e6; border-radius: 18px; color: var(--ink); background: #fff; font: 700 .98rem/1.4 "DM Sans", sans-serif; cursor: pointer; transition: transform .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease; }
-      .idea:hover, .idea[aria-pressed="true"] { transform: translateY(-3px); border-color: #d78a9e; background: #fff7f8; box-shadow: 0 10px 24px #b83c6814; }
-      .idea:focus-visible, .back:focus-visible { outline: 3px solid #d88ba0; outline-offset: 4px; }
-      .idea span { display: block; margin-top: 5px; color: var(--muted); font-size: .82rem; font-weight: 500; }
-      .response { min-height: 54px; margin: 22px 0 0; color: var(--berry-dark); font: 600 .95rem/1.6 "DM Sans", sans-serif; }
-      .back { display: inline-block; margin-top: 12px; color: var(--muted); font: 600 .85rem "DM Sans", sans-serif; text-decoration-color: #d9aab7; text-underline-offset: 4px; }
-      @keyframes arrive { from { opacity: 0; transform: translateY(18px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
-      @keyframes float { 0%,100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-8px) rotate(5deg); } }
-      @media (max-width: 520px) { .ideas { grid-template-columns: 1fr; } .idea { min-height: 70px; } }
-      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+      :root{color-scheme:light;--ink:#382632;--muted:#80717b;--berry:#a63d63;--rose:#d8899b}*{box-sizing:border-box}
+      body{min-height:100vh;margin:0;display:grid;place-items:center;padding:24px 16px;color:var(--ink);background:radial-gradient(ellipse at 12% 9%,#fff 0,transparent 32%),radial-gradient(ellipse at 90% 92%,#efd0d6 0,transparent 32%),linear-gradient(135deg,#f7eef0,#fff9f3 54%,#f2e5e9);font-family:"Manrope",sans-serif}
+      main{position:relative;width:min(100%,790px);padding:clamp(30px,7vw,70px);overflow:hidden;border:1px solid #ffffffd9;border-radius:30px;background:#fffdfa;box-shadow:0 30px 90px #55324320;text-align:center;animation:arrive .8s cubic-bezier(.2,.8,.2,1) both}
+      .top-flower{margin:0 0 14px;font-size:2.6rem;animation:sway 4s ease-in-out infinite}.eyebrow{margin:0 0 15px;color:var(--berry);font-size:.67rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+      h1{margin:0;font:400 clamp(2.7rem,7vw,4.8rem)/1.05 "DM Serif Display",Georgia,serif;letter-spacing:-.035em}h1 em{color:var(--berry);font-weight:400}
+      .intro{max-width:490px;margin:17px auto 30px;color:var(--muted);font:400 .97rem/1.75 "DM Sans",sans-serif}
+      .ideas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;max-width:590px;margin:0 auto}
+      .idea{min-height:102px;padding:17px 18px;border:1px solid #ebdfe2;border-radius:17px;color:var(--ink);background:linear-gradient(145deg,#fff,#fffafb);font:700 .94rem/1.4 "DM Sans",sans-serif;text-align:left;cursor:pointer;transition:transform .22s,border-color .22s,box-shadow .22s,background .22s}
+      .idea:hover,.idea[aria-pressed="true"]{transform:translateY(-3px);border-color:#ce8798;background:#fff5f7;box-shadow:0 10px 25px #84395312}.idea:focus-visible,.back:focus-visible{outline:3px solid var(--rose);outline-offset:4px}
+      .idea .emoji{display:block;margin-bottom:8px;font-size:1.25rem}.idea small{display:block;margin-top:5px;color:var(--muted);font-size:.78rem;font-weight:500;line-height:1.5}
+      .response{min-height:52px;margin:22px 0 0;color:var(--berry);font:600 .91rem/1.65 "DM Sans",sans-serif}.signature{margin:6px 0 0;color:#8d7781;font:italic 1rem "DM Serif Display",Georgia,serif}.signature strong{color:var(--berry);font-weight:400}
+      .back{display:inline-block;margin-top:24px;color:var(--muted);font:600 .82rem "DM Sans",sans-serif;text-decoration-color:#d6a5b2;text-underline-offset:4px}
+      @keyframes arrive{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes sway{0%,100%{transform:rotate(-5deg) translateY(0)}50%{transform:rotate(5deg) translateY(-6px)}}
+      @media(max-width:520px){main{padding:34px 22px}.ideas{grid-template-columns:1fr}.idea{min-height:83px}}
+      @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
     </style>
   </head>
   <body>
     <main>
-      <p class="flower" aria-hidden="true">🌷</p>
-      <p class="eyebrow">The fun part</p>
-      <h1>Where should we go<br>for our <span>first date?</span></h1>
-      <p class="intro">Pick a little adventure — or tell me your own idea. 😊</p>
-      <div class="ideas" aria-label="First date ideas">
-        <button class="idea" type="button" data-idea="Coffee & pastries">☕ Coffee &amp; pastries<span>Something sweet, no rush</span></button>
-        <button class="idea" type="button" data-idea="A lovely walk">🌿 A lovely walk<span>Fresh air and good conversation</span></button>
-        <button class="idea" type="button" data-idea="Dinner & dessert">🍝 Dinner &amp; dessert<span>Let's make an evening of it</span></button>
-        <button class="idea" type="button" data-idea="Your own idea">✨ Your own idea<span>Your pick sounds lovely</span></button>
+      <p class="top-flower" aria-hidden="true">🌷</p>
+      <p class="eyebrow">The beginning of a little adventure</p>
+      <h1>Where should we go<br>for our <em>first date?</em></h1>
+      <p class="intro">Choose whichever feels most like you—or surprise me with your own idea. I’ll be happy just to spend time together.</p>
+      <div class="ideas" role="group" aria-label="Choose a first-date idea">
+        <button class="idea" type="button" data-idea="Coffee and pastries" aria-pressed="false"><span class="emoji" aria-hidden="true">☕</span>Coffee &amp; pastries<small>A cozy café and an unhurried chat</small></button>
+        <button class="idea" type="button" data-idea="A garden walk" aria-pressed="false"><span class="emoji" aria-hidden="true">🌿</span>A garden walk<small>Fresh air, pretty flowers, good company</small></button>
+        <button class="idea" type="button" data-idea="Dinner and dessert" aria-pressed="false"><span class="emoji" aria-hidden="true">🍓</span>Dinner &amp; dessert<small>A candlelit table and something sweet</small></button>
+        <button class="idea" type="button" data-idea="Your own idea" aria-pressed="false"><span class="emoji" aria-hidden="true">✨</span>Your own idea<small>Tell me what would make you smile</small></button>
       </div>
-      <p class="response" id="response" role="status" aria-live="polite"></p>
-      <a class="back" href="index.html">← Back to the note</a>
+      <p class="response" id="response" role="status" aria-live="polite">No wrong answers—this is just about finding something lovely to do together. ♡</p>
+      <p class="signature">With affection, <strong>Ai</strong></p>
+      <a class="back" href="index.html">← Back to my note</a>
     </main>
     <script>
-      const response = document.querySelector("#response");
-      document.querySelectorAll(".idea").forEach((button) => {
-        button.addEventListener("click", () => {
-          document.querySelectorAll(".idea").forEach((idea) => idea.setAttribute("aria-pressed", "false"));
-          button.setAttribute("aria-pressed", "true");
-          const suggestion = button.dataset.idea;
-          response.textContent = suggestion === "Your own idea"
-            ? "Perfect — it's your date too! Tell me what you have in mind 💐"
-            : `${suggestion} sounds lovely. It's a date! 💐`;
-        });
-      });
+      const response=document.querySelector("#response");
+      document.querySelectorAll(".idea").forEach((button)=>button.addEventListener("click",()=>{
+        document.querySelectorAll(".idea").forEach((idea)=>idea.setAttribute("aria-pressed","false"));
+        button.setAttribute("aria-pressed","true");
+        const idea=button.dataset.idea;
+        response.textContent=idea==="Your own idea"?"I’d love to hear it—your perfect date is the one that feels right to you. ♡":`${idea} sounds wonderful. I’m already looking forward to it. ♡`;
+      }));
     </script>
   </body>
 </html>
