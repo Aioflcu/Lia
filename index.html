@@ -52,6 +52,7 @@
       body::after { bottom: -180px; left: 8%; width: 330px; height: 330px; }
 
       .invitation {
+        position: relative;
         display: grid;
         width: min(100%, 1000px);
         min-height: 570px;
@@ -144,9 +145,13 @@
       button:focus-visible { outline: 3px solid #d88ba0; outline-offset: 4px; }
 
       .yes {
+        position: relative;
+        z-index: 20;
         color: #fff;
         background: linear-gradient(125deg, #cf6280, #b83c68);
         box-shadow: 0 9px 22px rgb(184 60 104 / 23%);
+        transform-origin: left center;
+        transition: width 450ms cubic-bezier(.2,.8,.2,1), height 450ms cubic-bezier(.2,.8,.2,1), min-height 450ms cubic-bezier(.2,.8,.2,1), font-size 450ms ease, transform 450ms cubic-bezier(.2,.8,.2,1), border-radius 450ms ease;
       }
       .yes:hover {
         background: linear-gradient(125deg, #c95375, #a92f5a);
@@ -155,12 +160,29 @@
 
       .no {
         position: relative;
-        z-index: 1;
+        z-index: 21;
         color: #66565e;
         border-color: #ecdee2;
         background: #fff;
+        transition: opacity 200ms ease, transform 200ms ease;
       }
       .no:hover { border-color: #d9aab7; background: #fff8f8; }
+
+      .yes.fullscreen {
+        position: fixed;
+        z-index: 999;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        min-height: 100vh;
+        padding: 0;
+        border-radius: 0;
+        font-size: clamp(2rem, 8vw, 5rem);
+        transform: none;
+      }
+
+      .no.hidden { opacity: 0; pointer-events: none; transform: scale(.8); }
 
       .response {
         min-height: 46px;
@@ -240,7 +262,7 @@
 
       .heart {
         position: fixed;
-        z-index: 3;
+        z-index: 1000;
         top: 55%;
         left: 52%;
         color: #c3456d;
@@ -393,9 +415,20 @@
 
       noButton.addEventListener("click", () => {
         noPresses += 1;
-        const scale = Math.min(1 + noPresses * 0.22, 2.5);
+
+        if (noPresses >= 6) {
+          yesButton.classList.add("fullscreen");
+          yesButton.innerHTML = 'Yes, I\'d love to <span aria-hidden="true">♡</span>';
+          noButton.classList.add("hidden");
+          response.textContent = "There's only one lovely answer left now ♡";
+          return;
+        }
+
+        const scale = 1 + noPresses * 0.28;
         yesButton.style.transform = `scale(${scale})`;
-        response.textContent = "Thanks for being honest. No worries at all — wishing you a lovely day ♡";
+        yesButton.style.fontSize = `${0.91 + noPresses * 0.14}rem`;
+        noButton.style.transform = `scale(${Math.max(1 - noPresses * 0.06, 0.7)})`;
+        response.textContent = "Are you sure? The Yes button keeps getting better ♡";
       });
     </script>
   </body>
